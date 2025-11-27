@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Shell Rimula Express Supermarket</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Your existing CSS is perfect — keeping it unchanged */
+        .register-container { max-width: 450px; margin: 2rem auto; padding: 2rem; }
+        .register-header { text-align: center; margin-bottom: 2rem; }
+        .register-header h1 { color: var(--primary); margin-bottom: 0.5rem; }
+        .register-header p { color: var(--medium-gray); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--dark); }
+        .form-group input { width: 100%; padding: 0.8rem; border: 1px solid var(--light-gray); border-radius: 4px; font-size: 1rem; }
+        .form-group input:focus { outline: none; border-color: var(--primary); }
+        .password-input { position: relative; }
+        .toggle-password { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--medium-gray); cursor: pointer; }
+        .name-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .terms-agreement { display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .terms-agreement input { margin-top: 0.2rem; }
+        .terms-link { color: var(--primary); text-decoration: none; }
+        .terms-link:hover { text-decoration: underline; }
+        .register-btn { width: 100%; padding: 1rem; background-color: var(--primary); color: white; border: none; border-radius: 4px; font-size: 1rem; font-weight: 500; cursor: pointer; }
+        .register-btn:hover { background-color: var(--primary-dark); }
+        .register-btn:disabled { background-color: var(--medium-gray); cursor: not-allowed; }
+        .divider { text-align: center; margin: 2rem 0; position: relative; color: var(--medium-gray); }
+        .divider::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background-color: var(--light-gray); }
+        .divider span { background-color: var(--white); padding: 0 1rem; position: relative; z-index: 2; }
+        .social-register { display: flex; gap: 1rem; margin-bottom: 2rem; }
+        .social-btn { flex: 1; padding: 0.8rem; border: 1px solid var(--light-gray); border-radius: 4px; background: white; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .social-btn:hover { background-color: var(--light); }
+        .social-btn.google { color: #DB4437; }
+        .social-btn.facebook { color: #4267B2; }
+        .login-link { text-align: center; margin-top: 2rem; color: var(--medium-gray); }
+        .login-link a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .login-link a:hover { text-decoration: underline; }
+        .error-message, .success-message { padding: 0.8rem; border-radius: 4px; margin-bottom: 1rem; border-left: 4px solid; display: none; }
+        .error-message { background-color: #ffebee; color: #c62828; border-color: #c62828; }
+        .success-message { background-color: #e8f5e8; color: #2e7d32; border-color: #2e7d32; }
+        .password-strength { margin-top: 0.5rem; font-size: 0.8rem; }
+        .strength-weak { color: #c62828; }
+        .strength-medium { color: #f57c00; }
+        .strength-strong { color: #2e7d32; }
+        .loading { display: inline-block; width: 20px; height: 20px; border: 3px solid #ffffff; border-radius: 50%; border-top-color: transparent; animation: spin 1s ease-in-out infinite; margin-right: 0.5rem; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @media (max-width: 480px) { .name-fields { grid-template-columns: 1fr; } .social-register { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-shopping-basket"></i>
+                    Shell <span>Rimula</span> Express
+                </a>
+            </div>
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search for products...">
+            </div>
+            <div class="user-actions">
+                <div id="auth-buttons">
+                    <a href="login.html" id="nav-login"><i class="fas fa-user"></i> <span id="login-text">Login</span></a>
+                    <a href="register.html" id="nav-register" class="active"><i class="fas fa-user-plus"></i> Register</a>
+                </div>
+                <div id="user-welcome" style="display:none; align-items:center; gap:10px;">
+                    <span id="welcome-text"></span>
+                    <button id="logout-btn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+                <a href="cart.html" id="nav-cart"><i class="fas fa-shopping-cart"></i> Cart <span id="cart-count">0</span></a>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="all-products.html">All Products</a></li>
+                <li><a href="deals.html">Today's Deals</a></li>
+                <li><a href="categories/groceries.html">Groceries</a></li>
+                <li><a href="categories/electronics.html">Electronics</a></li>
+                <li><a href="categories/fashion.html">Fashion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="section">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>></span> <span>Register</span>
+            </div>
+            
+            <div class="register-container">
+                <div class="register-header">
+                    <h1>Create Account</h1>
+                    <p>Join Shell Rimula Express to start shopping</p>
+                </div>
+                
+                <div class="error-message" id="error-message"><i class="fas fa-exclamation-circle"></i> <span id="error-text"></span></div>
+                <div class="success-message" id="success-message"><i class="fas fa-check-circle"></i> <span id="success-text"></span></div>
+                
+                <form id="register-form">
+                    <div class="form-group name-fields">
+                        <div>
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" required placeholder="Enter your first name">
+                        </div>
+                        <div>
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" required placeholder="Enter your last name">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number (optional)</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-input">
+                            <input type="password" id="password" required placeholder="Create a password">
+                            <button type="button" class="toggle-password" id="toggle-password"><i class="fas fa-eye"></i></button>
+                        </div>
+                        <div class="password-strength" id="password-strength"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="password-input">
+                            <input type="password" id="confirmPassword" required placeholder="Confirm your password">
+                            <button type="button" class="toggle-password" id="toggle-confirmPassword"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-agreement">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="terms.html" class="terms-link">Terms of Service</a> and <a href="privacy.html" class="terms-link">Privacy Policy</a></label>
+                    </div>
+                    
+                    <div class="terms-agreement">
+                        <input type="checkbox" id="newsletter">
+                        <label for="newsletter">Send me promotional emails and updates</label>
+                    </div>
+                    
+                    <button type="submit" class="register-btn" id="register-btn">
+                        <span id="btn-text">Create Account</span>
+                    </button>
+                </form>
+                
+                <div class="divider"><span>Or sign up with</span></div>
+                
+                <div class="social-register">
+                    <button type="button" class="social-btn google" id="google-register"><i class="fab fa-google"></i> Google</button>
+                    <button type="button" class="social-btn facebook" id="facebook-register"><i class="fab fa-facebook-f"></i> Facebook</button>
+                </div>
+                
+                <div class="login-link">
+                    Already have an account? <a href="login.html">Sign in here</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="footer"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            setupEventListeners();
+            loadFooter();
+            updateUserDisplay();
+            updateCartCount();
+        });
+
+        function loadFooter() {
+            fetch('footer.html')
+                .then(r => r.ok ? r.text() : Promise.reject())
+                .then(html => document.getElementById('footer').innerHTML = html)
+                .catch(() => {
+                    document.getElementById('footer').innerHTML = `<footer style="background:#333;color:#fff;padding:2rem;text-align:center;margin-top:2rem;">&copy; 2024 Shell Rimula Express Supermarket. All rights reserved.</footer>`;
+                });
+        }
+
+        function setupEventListeners() {
+            document.getElementById('register-form').addEventListener('submit', handleRegister);
+
+            // FIXED: Password toggle buttons now work perfectly
+            document.getElementById('toggle-password').addEventListener('click', () => togglePasswordVisibility('password'));
+            document.getElementById('toggle-confirmPassword').addEventListener('click', () => togglePasswordVisibility('confirmPassword'));
+
+            document.getElementById('password').addEventListener('input', checkPasswordStrength);
+
+            document.getElementById('google-register').onclick = () => alert('Google signup coming soon!');
+            document.getElementById('facebook-register').onclick = () => alert('Facebook signup coming soon!');
+
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) searchInput.addEventListener('keypress', e => e.key === 'Enter' && handleSearch());
+
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) logoutBtn.addEventListener('click', logout);
+        }
+
+        function togglePasswordVisibility(fieldId) {
+            const input = document.getElementById(fieldId);
+            const icon = document.getElementById(`toggle-${fieldId}`).querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function checkPasswordStrength() {
+            const pwd = document.getElementById('password').value;
+            const div = document.getElementById('password-strength');
+            if (!pwd) { div.textContent = ''; return; }
+
+            let strength = 0;
+            if (pwd.length >= 8) strength++;
+            if (/[a-z]/.test(pwd)) strength++;
+            if (/[A-Z]/.test(pwd)) strength++;
+            if (/[0-9]/.test(pwd)) strength++;
+            if (/[^A-Za-z0-9]/.test(pwd)) strength++;
+
+            const texts = ['', 'Very weak', 'Weak', 'Medium', 'Strong', 'Very strong'];
+            const classes = ['', 'strength-weak', 'strength-weak', 'strength-medium', 'strength-strong', 'strength-strong'];
+
+            div.textContent = texts[strength] || '';
+            div.className = 'password-strength ' + classes[strength];
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            hideMessages();
+
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+
+            if (firstName.length < 2 || lastName.length < 2) return showError('Name must be at least 2 characters');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Invalid email address');
+            if (password.length < 6) return showError('Password must be at least 6 characters');
+            if (password !== confirmPassword) return showError('Passwords do not match');
+            if (!terms) return showError('You must agree to the Terms and Privacy Policy');
+
+            const btn = document.getElementById('register-btn');
+            const btnText = document.getElementById('btn-text');
+            btn.disabled = true;
+            btnText.innerHTML = '<div class="loading"></div> Creating Account...';
+
+            setTimeout(() => {
+                let users = JSON.parse(localStorage.getItem('users') || '[]');
+                if (users.some(u => u.email === email)) {
+                    showError('Email already registered. Please login.');
+                    resetButton();
+                    return;
+                }
+
+                const newUser = {
+                    id: Date.now() + '',
+                    firstName, lastName,
+                    fullName: `${firstName} ${lastName}`,
+                    email, phone,
+                    password,
+                    newsletter: document.getElementById('newsletter').checked,
+                    createdAt: new Date().toISOString()
+                };
+
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+
+                showSuccess('Account created successfully! Redirecting...');
+                setTimeout(() => window.location.href = 'login.html?registered=true', 2000);
+            }, 1200);
+        }
+
+        function showError(msg) {
+            document.getElementById('error-text').textContent = msg;
+            document.getElementById('error-message').style.display = 'block';
+            document.getElementById('success-message').style.display = 'none';
+        }
+
+        function showSuccess(msg) {
+            document.getElementById('success-text').textContent = msg;
+            document.getElementById('success-message').style.display = 'block';
+            document.getElementById('error-message').style.display = 'none';
+        }
+
+        function hideMessages() {
+            document.getElementById('error-message').style.display = 'none';
+            document.getElementById('success-message').style.display = 'none';
+        }
+
+        function resetButton() {
+            const btn = document.getElementById('register-btn');
+            const txt = document.getElementById('btn-text');
+            btn.disabled = false;
+            txt.textContent = 'Create Account';
+        }
+
+        function updateUserDisplay() {
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (user) {
+                document.getElementById('auth-buttons').style.display = 'none';
+                document.getElementById('user-welcome').style.display = 'flex';
+                document.getElementById('welcome-text').textContent = `Hi, ${user.firstName}`;
+            } else {
+                document.getElementById('auth-buttons').style.display = 'flex';
+                document.getElementById('user-welcome').style.display = 'none';
+            }
+        }
+
+        function updateCartCount() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                const total = cart.reduce((sum, i) => sum + (i.quantity || 0), 0);
+                const el = document.getElementById('cart-count');
+                if (el) el.textContent = total;
+            } catch(e) {}
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            alert('Logged out successfully');
+            location.reload();
+        }
+
+        function handleSearch() {
+            const term = document.getElementById('search-input').value.trim();
+            if (term.length > 2) location.href = `all-products.html?search=${encodeURIComponent(term)}`;
+        }
+    </script>
+</body>
+</html>
